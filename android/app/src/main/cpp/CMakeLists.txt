@@ -7,6 +7,9 @@ set(ENABLE_SHELL OFF CACHE BOOL "" FORCE)
 set(INSTALL_SHELL OFF CACHE BOOL "" FORCE)
 
 get_filename_component(VGMTRANS_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../.." ABSOLUTE)
+# The root project uses CMAKE_SOURCE_DIR for its module directory. Because it is
+# included as a subdirectory, point CMake at the repository modules explicitly.
+list(PREPEND CMAKE_MODULE_PATH "${VGMTRANS_ROOT}/cmake")
 add_subdirectory("${VGMTRANS_ROOT}" "${CMAKE_BINARY_DIR}/vgmtrans-core" EXCLUDE_FROM_ALL)
 
 add_library(vgmtrans_android SHARED native-lib.cpp)
