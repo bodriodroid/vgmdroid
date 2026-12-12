@@ -6,6 +6,10 @@
 #include <string>
 
 namespace {
+struct RootPointerReset {
+  ~RootPointerReset() { pRoot = nullptr; }
+};
+
 class AndroidRoot final : public VGMRoot {
  public:
   explicit AndroidRoot(std::filesystem::path outputDir) : outputDir_(std::move(outputDir)) {}
@@ -39,6 +43,7 @@ Java_com_bodriodroid_vgmdroid_MainActivity_nativeScan(
   try {
     AndroidRoot root(inputPath.parent_path());
     if (!root.init()) return env->NewStringUTF("VGMTrans initialization failed.");
+    RootPointerReset reset;
 
     const bool found = root.openRawFile(inputPath);
     const auto fileCount = root.vgmFiles().size();
