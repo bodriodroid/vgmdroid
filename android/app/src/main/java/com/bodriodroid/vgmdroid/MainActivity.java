@@ -110,7 +110,7 @@ public final class MainActivity extends Activity {
                 if (nameColumn >= 0) {
                     String candidate = cursor.getString(nameColumn);
                     if (candidate != null && !candidate.trim().isEmpty()) {
-                        displayName = candidate.replace('/', '_').replace('\\\\', '_');
+                        displayName = candidate.replace('/', '_').replace('\\', '_');
                     }
                 }
             }
