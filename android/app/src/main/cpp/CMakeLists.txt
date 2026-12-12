@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(vgmtrans_android LANGUAGES C CXX)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 set(ENABLE_UI_QT OFF CACHE BOOL "" FORCE)
 set(ENABLE_SHELL OFF CACHE BOOL "" FORCE)
