@@ -2,9 +2,10 @@ package com.bodriodroid.vgmdroid;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Gravity;
+import android.provider.OpenableColumns;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -101,7 +102,21 @@ public final class MainActivity extends Activity {
     }
 
     private File copyToCache(Uri uri) throws Exception {
-        File destination = new File(getCacheDir(), "vgmtrans-input.bin");
+        String displayName = "selected-file.bin";
+        try (Cursor cursor = getContentResolver().query(
+                uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int nameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (nameColumn >= 0) {
+                    String candidate = cursor.getString(nameColumn);
+                    if (candidate != null && !candidate.trim().isEmpty()) {
+                        displayName = candidate.replace('/', '_').replace('\\\\', '_');
+                    }
+                }
+            }
+        }
+
+        File destination = new File(getCacheDir(), displayName);
         try (InputStream in = getContentResolver().openInputStream(uri);
              FileOutputStream out = new FileOutputStream(destination)) {
             if (in == null) throw new IllegalStateException("Unable to open selected document");
